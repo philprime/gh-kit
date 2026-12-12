@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/cli/go-gh/v2 v2.17.1
-	github.com/getsentry/sentry-go v0.50.0
+	github.com/getsentry/sentry-go v0.50.1
 	github.com/spf13/cobra v1.10.2
 )
 
