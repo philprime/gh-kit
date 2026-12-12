@@ -37,6 +37,16 @@ GitHub commands default to the current repository. Use `--repo` (`-R`) with `[HO
 
 Use `gh kit --help` or append `--help` to any command for available options. Failed invocations also show the relevant help on standard error.
 
+### Read repository files
+
+Print a file's raw contents to standard output. Paths are relative to the repository root and are required. The default ref is the repository's default branch. Use `--ref` to select a branch, tag, or commit:
+
+```sh
+gh kit repo file view README.md
+gh kit repo file view README.md -R kula-app/OnLaunch
+gh kit repo file view Package.swift -R kula-app/OnLaunch-iOS-Client --ref main
+```
+
 ### Pull request review comments
 
 Read all inline review comments and replies as JSON. When GitHub advertises the last page, remaining pages are fetched with up to five concurrent requests and combined in page order:
