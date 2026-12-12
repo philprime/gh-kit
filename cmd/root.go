@@ -5,6 +5,7 @@ import (
 
 	"github.com/philprime/gh-kit/cmd/agent"
 	"github.com/philprime/gh-kit/cmd/pr"
+	"github.com/philprime/gh-kit/cmd/repo"
 	"github.com/philprime/gh-kit/cmd/workflows"
 	"github.com/philprime/gh-kit/internal/repoflag"
 	"github.com/spf13/cobra"
@@ -27,6 +28,6 @@ func NewRootCommand() *cobra.Command {
 	}
 	repoflag.Add(command)
 	command.CompletionOptions.DisableDefaultCmd = true
-	command.AddCommand(workflows.NewWorkflowsCmd(), pr.NewPRCmd(), agent.NewAgentCmd())
+	command.AddCommand(workflows.NewWorkflowsCmd(), pr.NewPRCmd(), repo.NewRepoCmd(), agent.NewAgentCmd())
 	return command
 }

@@ -170,7 +170,8 @@ func TestSkillListStatuses(t *testing.T) {
 func TestSkillLifecycle(t *testing.T) {
 	root := filepath.Join(t.TempDir(), ".agents")
 	file := filepath.Join(root, "skills/gh-kit/SKILL.md")
-	if out := runOK(t, "install", "--all", "--dry-run", "--dir", root); out != "Would install: gh-kit at "+file+"\nSummary: 1 would install\n" {
+	fileSkill := filepath.Join(root, "skills/gh-kit-repo-file/SKILL.md")
+	if out := runOK(t, "install", "--all", "--dry-run", "--dir", root); out != "Would install: gh-kit at "+file+"\nWould install: gh-kit-repo-file at "+fileSkill+"\nSummary: 2 would install\n" {
 		t.Fatalf("unexpected preview: %q", out)
 	}
 	absent(t, root)
@@ -181,10 +182,13 @@ func TestSkillLifecycle(t *testing.T) {
 	if read(t, file) != content {
 		t.Fatal("installed content differs from get")
 	}
-	if out := runOK(t, "install", "--all", "--dir", root); out != "Unchanged: gh-kit\nSummary: 1 unchanged\n" {
+	if out := runOK(t, "install", "--all", "--dir", root); out != "Unchanged: gh-kit\nInstalled: gh-kit-repo-file at "+fileSkill+"\nSummary: 1 installed, 1 unchanged\n" {
 		t.Fatalf("unexpected reinstall: %q", out)
 	}
-	if out := runOK(t, "uninstall", "--all", "--dry-run", "--dir", root); out != "Would uninstall: gh-kit\nSummary: 1 would uninstall\n" {
+	if read(t, fileSkill) != runOK(t, "get", "gh-kit-repo-file") {
+		t.Fatal("installed file skill differs from get")
+	}
+	if out := runOK(t, "uninstall", "--all", "--dry-run", "--dir", root); out != "Would uninstall: gh-kit\nWould uninstall: gh-kit-repo-file\nSummary: 2 would uninstall\n" {
 		t.Fatalf("unexpected preview: %q", out)
 	}
 	if read(t, file) != content {
@@ -192,10 +196,11 @@ func TestSkillLifecycle(t *testing.T) {
 	}
 	put(t, filepath.Join(root, "skills/gh-kit/notes.txt"), "keep")
 	put(t, filepath.Join(root, "skills/custom/SKILL.md"), "custom")
-	if out := runOK(t, "uninstall", "--all", "-y", "--dir", root); out != "Uninstalled: gh-kit\nSummary: 1 uninstalled\n" {
+	if out := runOK(t, "uninstall", "--all", "-y", "--dir", root); out != "Uninstalled: gh-kit\nUninstalled: gh-kit-repo-file\nSummary: 2 uninstalled\n" {
 		t.Fatalf("unexpected removal: %q", out)
 	}
 	absent(t, file)
+	absent(t, fileSkill)
 	absent(t, filepath.Join(root, "skills/gh-kit/.gh-kit-managed.json"))
 	if read(t, filepath.Join(root, "skills/gh-kit/notes.txt")) != "keep" || read(t, filepath.Join(root, "skills/custom/SKILL.md")) != "custom" {
 		t.Fatal("unrelated files changed")
