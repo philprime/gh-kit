@@ -22,6 +22,10 @@ func NewPRCmd() *cobra.Command {
 	command.AddCommand(newCommentsCmd(dependencies{
 		currentRepository: repository.Current,
 		newRESTClient:     api.NewRESTClient,
+	}), newFeedbackCmd(feedbackDependencies{
+		currentPR:         currentFeedbackPR,
+		currentRepository: repository.Current,
+		newGraphQLClient:  api.NewGraphQLClient,
 	}))
 	return command
 }

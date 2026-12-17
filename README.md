@@ -56,6 +56,15 @@ gh kit pr comments --pr 123
 gh kit pr comments --pr 123 --repo owner/repo
 ```
 
+### Pull request feedback
+
+Read one JSON snapshot with the PR description, review summaries, discussion comments, and review threads with their replies. Feedback is grouped by priority, with separate buckets for informational bots and resolved threads. The default is the current branch's pull request. Use `--pr` to select a PR by number, including when using `--repo`.
+
+```sh
+gh kit pr feedback
+gh kit pr feedback --pr 123 -R owner/repo
+```
+
 ### Cancel workflow runs
 
 Request cancellation of active workflow runs for a pull request's source branch, including earlier commits:
