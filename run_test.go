@@ -87,7 +87,7 @@ func TestCommandHelp(t *testing.T) {
 	for _, args := range [][]string{
 		{"--help"}, {"workflows", "--help"}, {"workflows", "cancel-all", "--help"},
 		{"workflows", "logs", "--help"}, {"workflows", "rerun", "--help"},
-		{"pr", "--help"}, {"pr", "comments", "--help"},
+		{"pr", "--help"}, {"pr", "comments", "--help"}, {"pr", "feedback", "--help"},
 		{"repo", "--help"}, {"repo", "file", "--help"}, {"repo", "file", "view", "--help"},
 		{"agent", "--help"}, {"agent", "skills", "--help"},
 		{"agent", "skills", "list", "--help"}, {"agent", "skills", "get", "--help"},
@@ -119,6 +119,8 @@ func TestRunInvalidArguments(t *testing.T) {
 		{"pr", "comments", "--pr", "0"}, {"pr", "comments", "--pr", "-1"},
 		{"pr", "comments", "--pr", "abc"}, {"pr", "comments", "--pr", "42", "extra"},
 		{"pr", "comments", "--unknown"},
+		{"pr", "feedback", "--repo", "owner/repo"}, {"--repo", "owner/repo", "pr", "feedback"},
+		{"pr", "feedback", "--pr", "abc"}, {"pr", "feedback", "42"},
 		{"workflows", "logs"}, {"workflows", "logs", "--job", "0"},
 		{"workflows", "logs", "--job", "-1"}, {"workflows", "logs", "--job", "abc"},
 		{"workflows", "logs", "--job", "124568269207", "extra"},
